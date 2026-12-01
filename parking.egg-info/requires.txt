@@ -1,0 +1,7 @@
+duckdb==2.0.1
+pyarrow
+python-dotenv
+requests
+
+[test]
+pytest

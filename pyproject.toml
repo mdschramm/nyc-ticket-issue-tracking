@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parking"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb==2.0.1",  # keep in step with the DuckDB command-line tool
+    "pyarrow",
+    "python-dotenv",
+    "requests",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["parking", "parking.sinks", "parking.transform", "parking.ui"]
+
+[tool.setuptools.package-data]
+"parking.ui" = ["static/*", "static/vendor/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

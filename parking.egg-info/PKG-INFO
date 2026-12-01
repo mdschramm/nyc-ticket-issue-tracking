@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: parking
+Version: 0.1.0
+Requires-Python: >=3.11
+Requires-Dist: duckdb==2.0.1
+Requires-Dist: pyarrow
+Requires-Dist: python-dotenv
+Requires-Dist: requests
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"

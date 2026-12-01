@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #1b2430;
+  --muted: #5b6573;
+  --line: #d6dbe2;
+  --accent: #0b5cad;
+  --accent-text: #ffffff;
+  --error-bg: #fdecea;
+  --error-text: #8a1c14;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body { display: flex; }
+
+#panel {
+  width: 340px;
+  flex: none;
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+#map { flex: 1; min-width: 0; height: 100%; background: #e8ebef; }
+
+h1 { margin: 0 0 6px; font-size: 18px; }
+
+.hint, .note { color: var(--muted); }
+.note { font-size: 12px; }
+.footer { margin-top: 12px; }
+
+.field { margin: 12px 0; }
+.field.row { display: flex; gap: 12px; align-items: flex-end; }
+.field.row > div { flex: 1; min-width: 0; }
+
+label { display: block; margin-bottom: 3px; font-weight: 600; }
+.checks label { display: block; margin: 6px 0; font-weight: 400; }
+.checks input { margin-right: 6px; }
+
+select, input[type="time"] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  padding: 7px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  cursor: pointer;
+}
+button.secondary, #restart { background: #fff; color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#player { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.clock { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+#clock { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#count { color: var(--muted); }
+#scrub { width: 100%; }
+.buttons { display: flex; gap: 8px; margin: 8px 0; }
+
+.error { margin: 12px 0; padding: 8px 10px; border-radius: 6px; background: var(--error-bg); color: var(--error-text); }
+
+#status { margin: 12px 0 6px; color: var(--muted); }
+
+#legend { display: flex; flex-direction: column; gap: 4px; }
+#legend .item { display: flex; align-items: center; gap: 8px; }
+#legend .swatch { flex: none; position: relative; width: 22px; height: 22px; }
+#legend .codes { margin-top: 6px; }
+
+/* Ticket dots: a saturated colour per violation code (set as --c by app.js) with a white edge so they stand out
+   on any map colour, each with a pulsing ring. */
+
+.ticket-icon { background: none; border: 0; }
+
+.dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  --c: #ff1a1a; /* fallback if a dot has no colour */
+  background: var(--c);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 6px color-mix(in srgb, var(--c) 80%, transparent);
+}
+
+/* Estimated points are slightly lighter; intersections and block middles are hollow rings. */
+.dot.estimated { background: color-mix(in srgb, var(--c) 70%, transparent); }
+.dot.area { background: rgba(255, 255, 255, 0.55); border-color: var(--c); }
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  animation: ticket-pulse 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+/* The newest ticket is bigger and pulses faster. */
+.dot.latest { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.dot.latest::after { animation-duration: 0.9s; border-width: 3px; }
+
+.dot.static::after, .dot.static { animation: none; }
+.dot.static { position: absolute; }
+.dot.static::after { display: none; }
+
+@keyframes ticket-pulse {
+  0% { transform: scale(1); opacity: 0.95; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot::after { animation: none; opacity: 0.5; transform: scale(1.6); }
+}
+
+.leaflet-tooltip .tip-time { font-weight: 700; }
+
+@media (max-width: 720px) {
+  body { flex-direction: column-reverse; }
+  #panel { width: 100%; height: 48%; border-right: 0; border-top: 1px solid var(--line); }
+  #map { height: 52%; }
+}
